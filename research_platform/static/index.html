@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TZHist Research Platform</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div>
+          <p class="eyebrow">Historical timezone research</p>
+          <h1>TZHist Research Platform</h1>
+          <p class="lede">Search custom zones, inspect interval histories, review source coverage, and keep structured notes while validating pre-1970 timezone boundaries.</p>
+        </div>
+
+        <section class="panel compact" id="summary-panel">
+          <h2>Repository Snapshot</h2>
+          <div class="metric-grid" id="metrics"></div>
+        </section>
+
+        <section class="panel compact">
+          <h2>Risk Map</h2>
+          <div id="risk-regions"></div>
+        </section>
+
+        <section class="panel compact">
+          <h2>Research Notes</h2>
+          <textarea id="notes" placeholder="Track evidence sources, unresolved border issues, and naming decisions here."></textarea>
+          <button id="save-notes" class="primary">Save local notes</button>
+          <p class="hint">Saved in this browser with local storage.</p>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <section class="band">
+          <div class="search-row">
+            <label class="field">
+              <span>Find zone or AZN</span>
+              <input id="search-input" type="search" placeholder="America/Florida/Pensacola or 3100">
+            </label>
+            <label class="field narrow">
+              <span>Source</span>
+              <select id="source-filter">
+                <option value="">All</option>
+                <option value="world">World</option>
+                <option value="usa">USA</option>
+                <option value="canada">Canada</option>
+              </select>
+            </label>
+          </div>
+          <div class="results-and-detail">
+            <section class="panel">
+              <div class="section-head">
+                <h2>Zone Index</h2>
+                <span id="result-count" class="badge"></span>
+              </div>
+              <div id="zone-results" class="result-list"></div>
+            </section>
+
+            <section class="panel detail-panel">
+              <div class="section-head">
+                <h2>Zone Detail</h2>
+                <span id="detail-badge" class="badge muted">No zone selected</span>
+              </div>
+              <div id="zone-detail" class="detail-empty">Select a zone to inspect interval history and source excerpts.</div>
+            </section>
+          </div>
+        </section>
+
+        <section class="band dual">
+          <section class="panel">
+            <h2>Source Files</h2>
+            <div id="source-overview" class="source-list"></div>
+          </section>
+
+          <section class="panel">
+            <h2>Case Study Workflow</h2>
+            <div id="case-study"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <template id="zone-item-template">
+      <button class="zone-item" type="button">
+        <span class="zone-name"></span>
+        <span class="zone-meta"></span>
+      </button>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
